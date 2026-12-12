@@ -361,6 +361,22 @@
 .nr40-status.nr40-prohibited { background: #b71c1c; color: #fff; }
 .nr40-status.nr40-restricted { background: var(--error-light); color: var(--error); }
 
+/* Origin badges (on tags) */
+.origin-tag { font-weight: 500; }
+.origin-tag.origin-high { background: #fff3e0; color: #e65100; }
+.origin-tag.origin-low { background: #e8f5e9; color: #2e7d32; }
+
+/* Origin context block (in NR40 detail) */
+.origin-context {
+    margin-top: 8px; padding: 8px 12px;
+    border-radius: 8px; font-size: 0.84rem;
+    display: flex; flex-direction: column; gap: 2px;
+}
+.origin-context.concern-high { background: #fff3e0; border-left: 3px solid #e65100; }
+.origin-context.concern-low { background: #e8f5e9; border-left: 3px solid #43a047; }
+.origin-label { font-weight: 600; }
+.origin-desc { font-size: 0.78rem; color: var(--text-mid); }
+
 /* Info links section */
 .info-links { margin-bottom: 12px; }
 .info-links-title {
@@ -576,6 +592,7 @@
 }
 .browse-badge.intro { background: #fff3e0; color: #e65100; }
 .browse-badge.nr40 { background: #ffebee; color: #b71c1c; }
+.browse-badge.origin-low-badge { background: #e8f5e9; color: #2e7d32; }
 
 .browse-empty { text-align: center; padding: 48px 20px; color: var(--text-mid); }
 
