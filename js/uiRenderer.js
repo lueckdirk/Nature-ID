@@ -1,7 +1,7 @@
 import { INaturalistAPI } from './api.js';
 import { SpacedRepetition } from './spacedRepetition.js';
 import { Store } from './store.js';
-import { PRESET_DECKS, BOX_LABELS, WI_NR40_INVASIVES, WIDNR_FACT_URL } from './config.js';
+import { PRESET_DECKS, BOX_LABELS, WI_NR40_INVASIVES, WIDNR_FACT_URL, ORIGIN_INFO } from './config.js';
 
 /**
  * Handles all UI rendering and updates for the study tool
@@ -246,7 +246,7 @@ export class UIRenderer {
                 <div class="study-back">
                     <div class="common-name">${card.commonName}</div>
                     <div class="sci-name-label">${card.sciName}</div>
-                    <span class="native-badge ${isIntro ? 'introduced' : 'native'}">${isIntro ? '⚠️ Introduced' : '🏠 Native'}</span>
+                    ${this._renderOriginBadge(card.sciName, isIntro)}
                     ${!answered ? `
                         <div class="confidence-prompt">How well did you know it?</div>
                         <div class="confidence-buttons">
@@ -285,21 +285,7 @@ export class UIRenderer {
 
         // ── NR40 status check ──
         const nr40 = card.nr40 || this._lookupNR40(card.sciName);
-        let nr40Html = '';
-        if (nr40) {
-            nr40Html = `
-                <div class="info-nr40">
-                    <span class="info-tag nr40-status nr40-${nr40.status.toLowerCase().replace('*', '')}">
-                        🚫 WI NR40: ${nr40.status === 'Prohibited*' ? 'Prohibited/Restricted' : nr40.status}
-                    </span>
-                    ${nr40.dnrFact ? `
-                        <a class="info-link compact" href="${WIDNR_FACT_URL}${nr40.dnrFact}.html" target="_blank" rel="noopener">
-                            📋 WIDNR Fact Sheet →
-                        </a>
-                    ` : ''}
-                </div>
-            `;
-        }
+        const nr40Html = this._renderNR40Block(nr40);
 
         // ── External resource links ──
         let linksHtml = `
@@ -338,8 +324,7 @@ export class UIRenderer {
                     </div>
                 </div>
                 <div class="info-tags">
-                    <span class="info-tag ${isIntro ? 'introduced' : 'native'}">${isIntro ? '⚠️ Introduced' : '🏠 Native'}</span>
-                    ${nr40 ? '' : ''}
+                    ${this._renderOriginBadge(card.sciName, isIntro)}
                     <span class="info-tag obs-count">📊 ${card.obsCount?.toLocaleString() || '?'} observations</span>
                     <span class="info-tag box-tag">📦 ${boxLabel}</span>
                 </div>
@@ -360,6 +345,54 @@ export class UIRenderer {
      */
     _lookupNR40(sciName) {
         return WI_NR40_INVASIVES[sciName] || null;
+    }
+
+    /**
+     * Render the origin/establishment badge for a species.
+     * Shows native range info for NR40 species, or basic native/introduced for others.
+     */
+    _renderOriginBadge(sciName, isIntroduced) {
+        const nr40 = this._lookupNR40(sciName);
+        if (nr40 && nr40.origin) {
+            const info = ORIGIN_INFO[nr40.origin];
+            if (info) {
+                const cls = info.concern === 'low' ? 'origin-low' : 'origin-high';
+                return `<span class="info-tag origin-tag ${cls}" title="${info.desc}">
+                    ${info.flag} Native to ${info.label}
+                </span>`;
+            }
+        }
+        // Fallback: basic native/introduced
+        if (isIntroduced) {
+            return `<span class="info-tag introduced">⚠️ Introduced</span>`;
+        }
+        return `<span class="info-tag native">🏠 Native</span>`;
+    }
+
+    /**
+     * Render the full NR40 info block with status, origin context, and fact sheet link
+     */
+    _renderNR40Block(nr40) {
+        if (!nr40) return '';
+        const originInfo = nr40.origin ? ORIGIN_INFO[nr40.origin] : null;
+        return `
+            <div class="info-nr40">
+                <span class="info-tag nr40-status nr40-${nr40.status.toLowerCase().replace('*', '')}">
+                    🚫 WI NR40: ${nr40.status === 'Prohibited*' ? 'Prohibited/Restricted' : nr40.status}
+                </span>
+                ${nr40.dnrFact ? `
+                    <a class="info-link compact" href="${WIDNR_FACT_URL}${nr40.dnrFact}.html" target="_blank" rel="noopener">
+                        📋 WIDNR Fact Sheet →
+                    </a>
+                ` : ''}
+                ${originInfo ? `
+                    <div class="origin-context ${originInfo.concern === 'low' ? 'concern-low' : 'concern-high'}">
+                        <span class="origin-label">${originInfo.flag} Native to ${originInfo.label}</span>
+                        <span class="origin-desc">${originInfo.desc}</span>
+                    </div>
+                ` : ''}
+            </div>
+        `;
     }
 
     /**
@@ -475,7 +508,14 @@ export class UIRenderer {
                                     <div class="browse-common">${sp.commonName}</div>
                                     <div class="browse-sci">${sp.sciName}</div>
                                 </div>
-                                ${sp.introduced ? '<span class="browse-badge intro">Introduced</span>' : ''}
+                                ${(() => {
+                                    const nr = this._lookupNR40(sp.sciName);
+                                    if (nr && nr.origin) {
+                                        const oi = ORIGIN_INFO[nr.origin];
+                                        return `<span class="browse-badge ${oi?.concern === 'low' ? 'origin-low-badge' : 'nr40'}">${oi?.flag || '🌍'} ${oi?.label || 'Non-native'}</span>`;
+                                    }
+                                    return sp.introduced ? '<span class="browse-badge intro">Introduced</span>' : '';
+                                })()}
                                 ${this._lookupNR40(sp.sciName) ? '<span class="browse-badge nr40">NR40</span>' : ''}
                             </div>
                         `).join('')}
@@ -492,21 +532,7 @@ export class UIRenderer {
         const boxLabel = SpacedRepetition.getBoxLabel(srData?.box);
         const isIntro = sp.introduced;
 
-        let nr40Html = '';
-        if (nr40) {
-            nr40Html = `
-                <div class="info-nr40">
-                    <span class="info-tag nr40-status nr40-${nr40.status.toLowerCase().replace('*', '')}">
-                        🚫 WI NR40: ${nr40.status === 'Prohibited*' ? 'Prohibited/Restricted' : nr40.status}
-                    </span>
-                    ${nr40.dnrFact ? `
-                        <a class="info-link compact" href="${WIDNR_FACT_URL}${nr40.dnrFact}.html" target="_blank" rel="noopener">
-                            📋 WIDNR Fact Sheet →
-                        </a>
-                    ` : ''}
-                </div>
-            `;
-        }
+        const nr40Html = this._renderNR40Block(nr40);
 
         this.app.innerHTML = `
             <div class="app-header">
@@ -525,7 +551,7 @@ export class UIRenderer {
                     <div class="detail-sci">${sp.sciName}</div>
 
                     <div class="detail-tags">
-                        <span class="info-tag ${isIntro ? 'introduced' : 'native'}">${isIntro ? '⚠️ Introduced' : '🏠 Native'}</span>
+                        ${this._renderOriginBadge(sp.sciName, isIntro)}
                         <span class="info-tag obs-count">📊 ${sp.obsCount?.toLocaleString() || '?'} observations</span>
                         <span class="info-tag box-tag mastery-tag-${sp.level}">
                             ${sp.level === 'unseen' ? '🆕' : sp.level === 'weak' ? '🔴' : sp.level === 'learning' ? '🟡' : '🟢'} ${boxLabel}
