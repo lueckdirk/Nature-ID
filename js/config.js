@@ -180,64 +180,81 @@ export const DRIFTLESS_SHRUB_GENERA = [
 //             Restricted = cannot transport/transfer/introduce but existing populations may remain
 //             Prohibited* = Prohibited in most counties, Restricted in listed counties (see NR 40.04/40.05)
 // dnrFact: slug for WIDNR fact sheet at dnr.wi.gov/topic/Invasives/fact/{slug}.html (null = no known sheet)
+// origin: native range region for management context
+//   'e_asia'     = East Asia (China, Japan, Korea) — highest concern, aggressive invaders
+//   'eurasia'    = Broadly Eurasian — high concern
+//   'europe'     = Europe — high concern
+//   'c_asia'     = Central/Western Asia — high concern
+//   'e_na'       = Eastern North America — lower concern (range expansion, not truly alien)
+//   'cosmopolitan' = Widespread/multiple continents of origin
 export const WI_NR40_INVASIVES = {
     // ── Invasive Trees (NR40) ──
-    'Ailanthus altissima': { common: 'Tree of Heaven', status: 'Restricted', dnrFact: 'TreeOfHeaven' },
-    'Robinia pseudoacacia': { common: 'Black Locust', status: 'Restricted', dnrFact: 'BlackLocust' },
-    'Ulmus pumila': { common: 'Siberian Elm', status: 'Restricted', dnrFact: 'SiberianElm' },
-    'Morus alba': { common: 'White Mulberry', status: 'Restricted', dnrFact: 'WhiteMulberry' },
-    'Populus alba': { common: 'White Poplar', status: 'Restricted', dnrFact: 'WhitePoplar' },
-    'Alnus glutinosa': { common: 'Black Alder', status: 'Restricted', dnrFact: null },
-    'Paulownia tomentosa': { common: 'Princesstree', status: 'Prohibited', dnrFact: null },
-    'Phellodendron amurense': { common: 'Amur Cork Tree', status: 'Prohibited', dnrFact: null },
+    'Ailanthus altissima': { common: 'Tree of Heaven', status: 'Restricted', dnrFact: 'TreeOfHeaven', origin: 'e_asia' },
+    'Robinia pseudoacacia': { common: 'Black Locust', status: 'Restricted', dnrFact: 'BlackLocust', origin: 'e_na' },
+    'Ulmus pumila': { common: 'Siberian Elm', status: 'Restricted', dnrFact: 'SiberianElm', origin: 'c_asia' },
+    'Morus alba': { common: 'White Mulberry', status: 'Restricted', dnrFact: 'WhiteMulberry', origin: 'e_asia' },
+    'Populus alba': { common: 'White Poplar', status: 'Restricted', dnrFact: 'WhitePoplar', origin: 'eurasia' },
+    'Alnus glutinosa': { common: 'Black Alder', status: 'Restricted', dnrFact: null, origin: 'europe' },
+    'Paulownia tomentosa': { common: 'Princesstree', status: 'Prohibited', dnrFact: null, origin: 'e_asia' },
+    'Phellodendron amurense': { common: 'Amur Cork Tree', status: 'Prohibited', dnrFact: null, origin: 'e_asia' },
 
     // ── Invasive Shrubs (NR40) ──
-    'Acer tataricum': { common: 'Amur Maple', status: 'Restricted', dnrFact: null },
-    'Berberis thunbergii': { common: 'Japanese Barberry', status: 'Restricted', dnrFact: 'JapaneseBarberry' },
-    'Berberis vulgaris': { common: 'Common Barberry', status: 'Prohibited', dnrFact: null },
-    'Caragana arborescens': { common: 'Siberian Peashrub', status: 'Restricted', dnrFact: null },
-    'Elaeagnus umbellata': { common: 'Autumn Olive', status: 'Restricted', dnrFact: 'AutumnOlive' },
-    'Elaeagnus angustifolia': { common: 'Russian Olive', status: 'Restricted', dnrFact: 'RussianOlive' },
-    'Euonymus alatus': { common: 'Burning Bush', status: 'Restricted', dnrFact: 'BurningBush' },
-    'Frangula alnus': { common: 'Glossy Buckthorn', status: 'Restricted', dnrFact: 'GlossyBuckthorn' },
-    'Rhamnus cathartica': { common: 'Common Buckthorn', status: 'Restricted', dnrFact: 'CommonBuckthorn' },
-    'Rosa multiflora': { common: 'Multiflora Rose', status: 'Restricted', dnrFact: 'MultifloraRose' },
-    'Robinia hispida': { common: 'Bristly Locust', status: 'Restricted', dnrFact: null },
+    'Acer tataricum': { common: 'Amur Maple', status: 'Restricted', dnrFact: null, origin: 'e_asia' },
+    'Berberis thunbergii': { common: 'Japanese Barberry', status: 'Restricted', dnrFact: 'JapaneseBarberry', origin: 'e_asia' },
+    'Berberis vulgaris': { common: 'Common Barberry', status: 'Prohibited', dnrFact: null, origin: 'europe' },
+    'Caragana arborescens': { common: 'Siberian Peashrub', status: 'Restricted', dnrFact: null, origin: 'c_asia' },
+    'Elaeagnus umbellata': { common: 'Autumn Olive', status: 'Restricted', dnrFact: 'AutumnOlive', origin: 'e_asia' },
+    'Elaeagnus angustifolia': { common: 'Russian Olive', status: 'Restricted', dnrFact: 'RussianOlive', origin: 'c_asia' },
+    'Euonymus alatus': { common: 'Burning Bush', status: 'Restricted', dnrFact: 'BurningBush', origin: 'e_asia' },
+    'Frangula alnus': { common: 'Glossy Buckthorn', status: 'Restricted', dnrFact: 'GlossyBuckthorn', origin: 'eurasia' },
+    'Rhamnus cathartica': { common: 'Common Buckthorn', status: 'Restricted', dnrFact: 'CommonBuckthorn', origin: 'eurasia' },
+    'Rosa multiflora': { common: 'Multiflora Rose', status: 'Restricted', dnrFact: 'MultifloraRose', origin: 'e_asia' },
+    'Robinia hispida': { common: 'Bristly Locust', status: 'Restricted', dnrFact: null, origin: 'e_na' },
 
     // ── Invasive Honeysuckles (NR40) ──
-    'Lonicera maackii': { common: 'Amur Honeysuckle', status: 'Prohibited*', dnrFact: 'AmurHoneysuckle' },
-    'Lonicera morrowii': { common: "Morrow's Honeysuckle", status: 'Restricted', dnrFact: 'MorrowHoneysuckle' },
-    'Lonicera tatarica': { common: 'Tatarian Honeysuckle', status: 'Restricted', dnrFact: 'TatarianHoneysuckle' },
-    'Lonicera x bella': { common: "Bell's Honeysuckle", status: 'Restricted', dnrFact: null },
-    'Lonicera japonica': { common: 'Japanese Honeysuckle', status: 'Prohibited', dnrFact: null },
+    'Lonicera maackii': { common: 'Amur Honeysuckle', status: 'Prohibited*', dnrFact: 'AmurHoneysuckle', origin: 'e_asia' },
+    'Lonicera morrowii': { common: "Morrow's Honeysuckle", status: 'Restricted', dnrFact: 'MorrowHoneysuckle', origin: 'e_asia' },
+    'Lonicera tatarica': { common: 'Tatarian Honeysuckle', status: 'Restricted', dnrFact: 'TatarianHoneysuckle', origin: 'c_asia' },
+    'Lonicera x bella': { common: "Bell's Honeysuckle", status: 'Restricted', dnrFact: null, origin: 'eurasia' },
+    'Lonicera japonica': { common: 'Japanese Honeysuckle', status: 'Prohibited', dnrFact: null, origin: 'e_asia' },
 
     // ── Invasive Vines (NR40) ──
-    'Celastrus orbiculatus': { common: 'Oriental Bittersweet', status: 'Restricted', dnrFact: 'OrientalBittersweet' },
+    'Celastrus orbiculatus': { common: 'Oriental Bittersweet', status: 'Restricted', dnrFact: 'OrientalBittersweet', origin: 'e_asia' },
 
     // ── Invasive Forbs / Herbaceous (NR40) ──
-    'Alliaria petiolata': { common: 'Garlic Mustard', status: 'Restricted', dnrFact: 'GarlicMustard' },
-    'Cirsium arvense': { common: 'Canada Thistle', status: 'Restricted', dnrFact: 'CanadaThistle' },
-    'Conium maculatum': { common: 'Poison Hemlock', status: 'Prohibited*', dnrFact: null },
-    'Coronilla varia': { common: 'Crown Vetch', status: 'Restricted', dnrFact: 'CrownVetch' },
-    'Dipsacus laciniatus': { common: 'Cut-leaved Teasel', status: 'Restricted', dnrFact: 'CutleavedTeasel' },
-    'Dipsacus fullonum': { common: 'Common Teasel', status: 'Restricted', dnrFact: 'CommonTeasel' },
-    'Euphorbia esula': { common: 'Leafy Spurge', status: 'Restricted', dnrFact: 'LeafySpurge' },
-    'Fallopia japonica': { common: 'Japanese Knotweed', status: 'Restricted', dnrFact: null },
-    'Heracleum mantegazzianum': { common: 'Giant Hogweed', status: 'Prohibited', dnrFact: null },
-    'Hesperis matronalis': { common: "Dame's Rocket", status: 'Restricted', dnrFact: 'DamesRocket' },
-    'Lythrum salicaria': { common: 'Purple Loosestrife', status: 'Restricted', dnrFact: 'PurpleLoosestrife' },
-    'Pastinaca sativa': { common: 'Wild Parsnip', status: 'Restricted', dnrFact: 'WildParsnip' },
-    'Ranunculus ficaria': { common: 'Lesser Celandine', status: 'Prohibited', dnrFact: null },
-    'Centaurea stoebe': { common: 'Spotted Knapweed', status: 'Restricted', dnrFact: 'SpottedKnapweed' },
-    'Tanacetum vulgare': { common: 'Tansy', status: 'Restricted', dnrFact: 'Tansy' },
-    'Aegopodium podagraria': { common: "Bishop's Goutweed", status: 'Restricted', dnrFact: null },
-    'Iris pseudacorus': { common: 'Yellow Iris', status: 'Restricted', dnrFact: null },
+    'Alliaria petiolata': { common: 'Garlic Mustard', status: 'Restricted', dnrFact: 'GarlicMustard', origin: 'europe' },
+    'Cirsium arvense': { common: 'Canada Thistle', status: 'Restricted', dnrFact: 'CanadaThistle', origin: 'eurasia' },
+    'Conium maculatum': { common: 'Poison Hemlock', status: 'Prohibited*', dnrFact: null, origin: 'europe' },
+    'Coronilla varia': { common: 'Crown Vetch', status: 'Restricted', dnrFact: 'CrownVetch', origin: 'europe' },
+    'Dipsacus laciniatus': { common: 'Cut-leaved Teasel', status: 'Restricted', dnrFact: 'CutleavedTeasel', origin: 'eurasia' },
+    'Dipsacus fullonum': { common: 'Common Teasel', status: 'Restricted', dnrFact: 'CommonTeasel', origin: 'eurasia' },
+    'Euphorbia esula': { common: 'Leafy Spurge', status: 'Restricted', dnrFact: 'LeafySpurge', origin: 'eurasia' },
+    'Fallopia japonica': { common: 'Japanese Knotweed', status: 'Restricted', dnrFact: null, origin: 'e_asia' },
+    'Heracleum mantegazzianum': { common: 'Giant Hogweed', status: 'Prohibited', dnrFact: null, origin: 'c_asia' },
+    'Hesperis matronalis': { common: "Dame's Rocket", status: 'Restricted', dnrFact: 'DamesRocket', origin: 'eurasia' },
+    'Lythrum salicaria': { common: 'Purple Loosestrife', status: 'Restricted', dnrFact: 'PurpleLoosestrife', origin: 'eurasia' },
+    'Pastinaca sativa': { common: 'Wild Parsnip', status: 'Restricted', dnrFact: 'WildParsnip', origin: 'eurasia' },
+    'Ranunculus ficaria': { common: 'Lesser Celandine', status: 'Prohibited', dnrFact: null, origin: 'eurasia' },
+    'Centaurea stoebe': { common: 'Spotted Knapweed', status: 'Restricted', dnrFact: 'SpottedKnapweed', origin: 'eurasia' },
+    'Tanacetum vulgare': { common: 'Tansy', status: 'Restricted', dnrFact: 'Tansy', origin: 'eurasia' },
+    'Aegopodium podagraria': { common: "Bishop's Goutweed", status: 'Restricted', dnrFact: null, origin: 'eurasia' },
+    'Iris pseudacorus': { common: 'Yellow Iris', status: 'Restricted', dnrFact: null, origin: 'europe' },
 
     // ── Prohibited/Restricted (varies by county — Prohibited* in most of WI) ──
-    'Torilis japonica': { common: 'Japanese Hedgeparsley', status: 'Prohibited*', dnrFact: 'JapaneseHedgeparsley' },
-    'Phragmites australis': { common: 'Common Reed', status: 'Prohibited*', dnrFact: 'Phragmites' },
-    'Cirsium palustre': { common: 'European Marsh Thistle', status: 'Prohibited*', dnrFact: null },
-    'Anthriscus sylvestris': { common: 'Wild Chervil', status: 'Prohibited*', dnrFact: null },
+    'Torilis japonica': { common: 'Japanese Hedgeparsley', status: 'Prohibited*', dnrFact: 'JapaneseHedgeparsley', origin: 'eurasia' },
+    'Phragmites australis': { common: 'Common Reed', status: 'Prohibited*', dnrFact: 'Phragmites', origin: 'cosmopolitan' },
+    'Cirsium palustre': { common: 'European Marsh Thistle', status: 'Prohibited*', dnrFact: null, origin: 'europe' },
+    'Anthriscus sylvestris': { common: 'Wild Chervil', status: 'Prohibited*', dnrFact: null, origin: 'eurasia' },
+};
+
+// Origin display labels and concern levels for management context
+export const ORIGIN_INFO = {
+    'e_asia':       { label: 'East Asia', flag: '🌏', concern: 'high',   desc: 'China, Japan, Korea — typically aggressive forest invaders' },
+    'c_asia':       { label: 'Central Asia', flag: '🌏', concern: 'high',   desc: 'Central/Western Asia, Siberia — hardy, aggressive spreaders' },
+    'eurasia':      { label: 'Eurasia', flag: '🌍', concern: 'high',   desc: 'Broadly Eurasian — well-adapted generalists' },
+    'europe':       { label: 'Europe', flag: '🌍', concern: 'high',   desc: 'European origin — no native controls in N. America' },
+    'e_na':         { label: 'E. North America', flag: '🌎', concern: 'low',    desc: 'Native to eastern US — range expansion, not truly alien' },
+    'cosmopolitan': { label: 'Cosmopolitan', flag: '🌐', concern: 'high',   desc: 'Multiple continents — non-native genotype regulated' },
 };
 
 // WIDNR invasive fact sheet base URL
@@ -246,29 +263,21 @@ export const WIDNR_FACT_URL = 'https://dnr.wi.gov/topic/Invasives/fact/';
 // ── Preset Decks (Driftless Area focus) ──
 export const PRESET_DECKS = [
     {
-        id: 'driftless_plants',
-        name: 'Driftless Area Plants',
-        icon: '🌿',
-        description: 'Common plants of the Driftless region',
-        query: { place_id: 155136, iconic_taxa: 'Plantae', quality_grade: 'research', rank: 'species', per_page: 200, photos: true }
-    },
-    {
-        id: 'driftless_invasives',
-        name: 'Driftless Invasives',
-        icon: '⚠️',
-        description: 'Non-native invasive plants in the Driftless Area',
-        establishment: 'introduced',  // ALL results are introduced
-        query: { place_id: 155136, iconic_taxa: 'Plantae', introduced: true, quality_grade: 'research', rank: 'species', per_page: 200, photos: true }
-    },
-    {
         id: 'nr40_invasives',
         name: 'WI NR40 Invasives',
         icon: '🚫',
-        description: 'WI-regulated invasive species (NR40 Prohibited & Restricted)',
+        description: 'WI-regulated invasive species (NR40 Prohibited & Restricted) — curated from official list',
         establishment: 'introduced',
         // Uses curated species list — queries built at runtime from NR40 names
         source: 'nr40',
         query: { place_id: 155136, quality_grade: 'research', rank: 'species', per_page: 200, photos: true }
+    },
+    {
+        id: 'driftless_plants',
+        name: 'Driftless Area Plants',
+        icon: '🌿',
+        description: 'Most-observed plants in the Driftless — native and non-native',
+        query: { place_id: 155136, iconic_taxa: 'Plantae', quality_grade: 'research', rank: 'species', per_page: 200, photos: true }
     },
     {
         id: 'driftless_trees',
